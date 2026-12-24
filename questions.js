@@ -337,5 +337,6 @@ G.STAGES = [
   ['k9', 'こそあどことば', 'これ、それ、あれ', 'コソアド', pool(kosoado)], ['k10', '主語とじゅつ語', '文の組み立て', 'シュゴン', pool(shugo)], ['k11', 'ことわざ・慣用句', '昔からのことば', 'コトワン', pool(koto)], ['k12', '反対のことば', 'にたことばも', 'アベコベ', pool(hantai)],
   ['k13', '俳句', '五・七・五', 'ハイクウ', pool(haiku)], ['k14', '文章を読む', 'お話とせつめい文', 'ヨムヨム', yomitori],
 ].map(([id, name, sub, mon, gen], i) => ({ id, name, sub, mon, gen, i, subj: id[0] }));
+G.MK = { R, pick, shuf, num, ch, tile, col, kanji, d1, KANJI, NEAR, OKURI, BU, JUN, ROMA, SV, KOTO, HAN, NITA, HAIKU, YOMI, shugo, koto, hantai }; G.h12 = h12; G.MATH = { m1: kakeRule, m2: wari, m3: amari, m4: hissan, m5: ookii, m6: kake1, m7: kake2, m8: jikan, m9: nagasa, m10: shosu, m11: bunsu, m12: enkyu, m13: shikaku, m14: graph };
 G.KANJI = KANJI; G.KQ = kq; G.JUN = JUN; G.shuf = shuf; G.R = R; G.pick = pick;
 })(typeof window === 'undefined' ? globalThis : window);
