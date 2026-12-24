@@ -4,7 +4,7 @@ const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 // 点の列を、同じ間かくの n 点に直す
 function even(P, n = 24) {
   const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + len(P[i - 1], P[i]));
-  const all = L.at(-1); if (!all) return Array.from({ length: n }, () => P[0]);
+  const all = L[L.length - 1]; if (!all) return Array.from({ length: n }, () => P[0]);
   let j = 1; return Array.from({ length: n }, (_, k) => { const t = all * k / (n - 1); while (j < L.length - 1 && L[j] < t) j++; const u = (t - L[j - 1]) / (L[j] - L[j - 1] || 1); return [0, 1].map(d => P[j - 1][d] + (P[j][d] - P[j - 1][d]) * u); });
 }
 // SVGパス（M C S だけ）を点の列にする
@@ -30,7 +30,7 @@ function check(M, n, P) {
   const near = Math.min(d, b);
   if (best < 11 && best < near * .6 && near > 5) return { r: 'order', at: o };
   if (b < 13 && b < d * .7) return { r: 'back' };
-  return { r: d < 13 && len(u[0], m[0]) < 22 && len(u.at(-1), m.at(-1)) < 24 ? 'ok' : 'off' };
+  return { r: d < 13 && len(u[0], m[0]) < 22 && len(u[u.length - 1], m[m.length - 1]) < 24 ? 'ok' : 'off' };
 }
 
 /* ---------- 見ないで書いた字を、丸ごと調べる ---------- */

@@ -28,11 +28,13 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none;background:#a9e6f8}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg,linear-gradient(#46bfe8,#a9e6f8 60%,#d9f6fb))}body.dark header h1{color:#fff}
-body{margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;color:var(--ink);font:500 17px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow-x:clip}
+body{margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;color:var(--ink);font:500 17px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,.pop{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.25;margin:0}
 p{margin:0}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;touch-action:manipulation}
 button:focus-visible{outline:4px solid #16324a;outline-offset:2px}
 svg{display:block}
+/* iPadのSafari: 絵は大きさを必ず書く（書かないとふくらむ）。ボタンの中身は stretch と書かないと左に寄る */
+#hero svg,#me svg,#foe svg{width:100%;height:100%}.egg svg,.gu svg{width:100%;height:auto}
 #app{max-width:1080px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(104px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));min-height:100%}
 #app.play{padding-bottom:24px;max-width:760px}
 header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -66,7 +68,7 @@ nav svg{width:28px;height:28px}nav [aria-current=page]{background:var(--sun)}
 .tabs button{flex:1;background:#ffffffa0;border-radius:18px;min-height:52px;font-size:20px;font-family:"Mochiy Pop One",sans-serif}
 .tabs [aria-pressed=true]{background:var(--red);color:#fff}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.st{background:#fff;border-radius:22px;padding:0 12px 14px;text-align:center;overflow:hidden;box-shadow:0 5px 0 #8cc9dc;display:flex;flex-direction:column}
+.st{background:#fff;border-radius:22px;padding:0 12px 14px;text-align:center;overflow:hidden;box-shadow:0 5px 0 #8cc9dc;display:flex;flex-direction:column;align-items:stretch}
 .st:active{transform:translateY(3px)}
 .st .pic{margin:0 -12px 8px;background:linear-gradient(#ffe99a 72%,#8ed264 72%);height:104px;display:grid;place-items:end center}.st.k .pic{background:linear-gradient(#ffc7ce 72%,#8ed264 72%)}
 .pic svg{width:92px;height:92px}
@@ -176,9 +178,10 @@ nav i{position:absolute;top:4px;right:calc(50% - 24px);width:14px;height:14px;bo
 @media(max-width:600px){.gu{grid-template-columns:repeat(3,minmax(0,100px))}.ten{grid-template-columns:repeat(3,minmax(0,120px));gap:6px}.ten .c{aspect-ratio:.95}.ten .c>svg{width:62%}#gx{gap:8px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 @media(max-width:480px){#scene{height:124px}#me,#foe{width:92px;height:92px}#card{padding:12px 12px 16px}header h1{font-size:17px;flex-basis:100%}#app.play header h1{flex-basis:0}.pad{gap:6px}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.rep{grid-template-columns:minmax(0,8em) 1fr auto}}
+@supports not (aspect-ratio:1){.stamps i{width:52px;height:52px}.kg button{min-height:58px}.orb{height:min(230px,46vmin)}.ten .c{min-height:176px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="app"></main><div id="nav"></div><div id="say" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
-<script src="questions.js?v=fefe691ec8"></script><script src="strokes.js?v=fefe691ec8"></script><script src="kaki.js?v=fefe691ec8"></script><script src="mofu.js?v=fefe691ec8"></script><script src="sodachi.js?v=fefe691ec8"></script><script src="sodachi-m.js?v=fefe691ec8"></script><script src="sodachi-k.js?v=fefe691ec8"></script><script src="gacha.js?v=fefe691ec8"></script><script src="game.js?v=fefe691ec8"></script>
+<script src="questions.js?v=ec72acb936"></script><script src="strokes.js?v=ec72acb936"></script><script src="kaki.js?v=ec72acb936"></script><script src="mofu.js?v=ec72acb936"></script><script src="sodachi.js?v=ec72acb936"></script><script src="sodachi-m.js?v=ec72acb936"></script><script src="sodachi-k.js?v=ec72acb936"></script><script src="gacha.js?v=ec72acb936"></script><script src="game.js?v=ec72acb936"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body></html>
