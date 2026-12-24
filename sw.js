@@ -1,6 +1,6 @@
 /* オフライン用。ファイルが変わると VERSION が変わり、新しい版に入れかわる */
-const VERSION = 'mofuquest-adc91ce97e';
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "questions.js?v=adc91ce97e", "strokes.js?v=adc91ce97e", "kaki.js?v=adc91ce97e", "mofu.js?v=adc91ce97e", "sodachi.js?v=adc91ce97e", "sodachi-m.js?v=adc91ce97e", "sodachi-k.js?v=adc91ce97e", "gacha.js?v=adc91ce97e", "game.js?v=adc91ce97e"];
+const VERSION = 'mofuquest-4c98e1c537';
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "questions.js?v=4c98e1c537", "strokes.js?v=4c98e1c537", "kaki.js?v=4c98e1c537", "mofu.js?v=4c98e1c537", "sodachi.js?v=4c98e1c537", "sodachi-m.js?v=4c98e1c537", "sodachi-k.js?v=4c98e1c537", "gacha.js?v=4c98e1c537", "game.js?v=4c98e1c537"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });

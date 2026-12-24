@@ -9,8 +9,9 @@ const day = (o = 0) => { const d = new Date(); d.setDate(d.getDate() + o); retur
 /* ---------- 記録 ---------- */
 // g: ガチャ（own: 持っている数  tk: チケット  drop: しずく  hat・sky・pal: いま使っている物）
 // isl: 島に出す子（えらんだ順の id。図かんの子は m1 など、ガチャの子は mofu-hou など）
+// look: 見た目を前の段階にもどしている子（単元id: 1赤ちゃん 2大人）
 // kj: 漢字ごとの[なぞった回数, 見ないで書けた回数]  en: 単元ごとの成長ポイント  st: 単元ごとの[1回で正かい, とりくんだ数]  miss: まちがえた問題
-const DEF = { v: 1, gen: 0, rev: 0, xp: 0, coins: 0, en: {}, st: {}, items: [], days: {}, stamps: 0, miss: [], snd: true, tab: 'm', kj: {}, km: 'blind', isl: [], g: { own: {}, n: 0, pity: 0, drop: 0, tk: 1, hat: '', sky: '', pal: '' } };
+const DEF = { v: 1, gen: 0, rev: 0, xp: 0, coins: 0, en: {}, st: {}, items: [], days: {}, stamps: 0, miss: [], snd: true, tab: 'm', kj: {}, km: 'blind', isl: [], look: {}, g: { own: {}, n: 0, pity: 0, drop: 0, tk: 1, hat: '', sky: '', pal: '' } };
 const KEY = 'mofu-quest-1', fresh = () => JSON.parse(JSON.stringify(DEF));
 let S = fresh(), ref = null, cloud = 'wait', busy = false, dirty = false;
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
@@ -22,6 +23,7 @@ function restore(t) {
     if (!Object.values(T.st).every(a => Array.isArray(a) && a.every(n)) || !Object.values(T.days).every(x => o(x) && Object.values(x).every(v => n(v) || typeof v === 'boolean')) || (T.kj && !(o(T.kj) && Object.values(T.kj).every(a => Array.isArray(a) && a.every(n))))) return null;
     const g = T.g; if (g !== undefined && !(o(g) && o(g.own) && Object.entries(g.own).every(([k, v]) => prize(k) && n(v)) && ['n', 'pity', 'drop', 'tk'].every(k => n(g[k])) && ['hat', 'sky', 'pal'].every(k => g[k] === '' || (prize(g[k]) && g.own[g[k]])))) return null;
     if (T.isl !== undefined && !(Array.isArray(T.isl) && T.isl.length <= 7 && T.isl.every(k => typeof k === 'string'))) return null;
+    if (T.look !== undefined && !(o(T.look) && Object.values(T.look).every(x => x === 1 || x === 2))) return null;
     const out = fresh(); for (const k in out) if (k in T) out[k] = T[k]; out.gen = Math.max(S.gen, T.gen) + 1; return out;
   } catch { return null; }
 }
@@ -49,6 +51,8 @@ async function sync() {
 const D = () => S.days[day()] ??= { q: 0, c: 0, n: 0, m: 0, k: 0, st: 0 };
 const GROW = [8, 28, 56]; // かえる → 大きくなる → 王さま
 const stageOf = e => GROW.filter(g => e >= g).length;
+const shape = (id, t = stageOf(en(id))) => S.look[id] < t ? S.look[id] : t; // 絵に出す段階。成長の計算には使わない
+const STEP = ['', '赤ちゃん', '大きくなった', '王さま'];
 const en = id => S.en[id] || 0, born = () => STAGES.filter(s => stageOf(en(s.id)) > 0);
 const level = () => Math.floor(Math.sqrt(S.xp / 14)) + 1;
 const TITLE = ['たまご見ならい', 'ひよっこ たんけん家', '元気な たんけん家', 'ひらめき名人', '島の人気者', 'ちえの ゆうしゃ', '星あつめ名人', '大ぼうけん家', 'もふもふ博士', '星島の王さま'];
@@ -153,7 +157,7 @@ function island() {
   const got = S.items.map(i => ITEMS[i]).filter(Boolean).sort((a, b) => a.y + a.w - b.y - b.w);
   const sky = S.g.sky && GACHA.SKY[S.g.sky.slice(4)];
   const fix = isle(), b = [...fix, ...shuf(friends().filter(k => !fix.includes(k)))].slice(0, 7), slots = [[291, 232, 118], [176, 240, 104], [420, 238, 104], [528, 212, 98], [74, 210, 98], [240, 160, 90], [370, 158, 90]];
-  const list = b.length ? b.map(k => { const s = STAGES.find(x => x.id === k); return s ? [s.i, stageOf(en(k))] : [k]; }) : [[0, 0], [15, 0], [3, 0]];
+  const list = b.length ? b.map(k => { const s = STAGES.find(x => x.id === k); return s ? [s.i, shape(k)] : [k]; }) : [[0, 0], [15, 0], [3, 0]];
   return `<svg id="isle" viewBox="0 62 700 380" role="img" aria-label="もふもふたちがくらす空の島">${sky ? sky.svg : ''}
   <g fill="#fff" opacity=".85"><path d="M20 110a22 22 0 0 1 34-20 30 30 0 0 1 56 6 18 18 0 0 1 6 34H34a20 20 0 0 1-14-20z"/><path d="M590 190a18 18 0 0 1 28-14 26 26 0 0 1 46 8 15 15 0 0 1 2 28h-62a16 16 0 0 1-14-22z"/></g>
   <g opacity=".55"><path d="M30 268h110q-20 40-55 52-38-12-55-52z" fill="#8fb9a5"/><ellipse cx="85" cy="268" rx="56" ry="13" fill="#a8dc8a"/></g>
@@ -201,7 +205,7 @@ const V = {
   map() {
     const n = nextStage();
     return `${head('どこへ行く？')}<div class="tabs"><button data-a="tab" data-v="m" aria-pressed="${S.tab === 'm'}">算数</button><button data-a="tab" data-v="k" aria-pressed="${S.tab === 'k'}">国語</button></div>
-    <div class="map">${STAGES.filter(s => s.subj === S.tab).map(s => { const e = en(s.id), t = stageOf(e); return `<button class="st ${s.subj} ${s === n ? 'next' : ''}" data-a="play" data-v="${s.id}"><span class="pic">${pic(s.i, t)}</span><b>${s.name}</b><small>${s.sub}</small>${growBar(e)}</button>`; }).join('')}</div>`;
+    <div class="map">${STAGES.filter(s => s.subj === S.tab).map(s => { const e = en(s.id), t = stageOf(e); return `<button class="st ${s.subj} ${s === n ? 'next' : ''}" data-a="play" data-v="${s.id}"><span class="pic">${pic(s.i, shape(s.id))}</span><b>${s.name}</b><small>${s.sub}</small>${growBar(e)}</button>`; }).join('')}</div>`;
   },
   kan() {
     const did = i => KANJI.filter(x => S.kj[x.k]?.[i]).length, t = S.km === 'trace';
@@ -209,11 +213,11 @@ const V = {
     <div class="tabs"><button data-a="km" data-v="blind" aria-pressed="${!t}">見ないで書く</button><button data-a="km" data-v="trace" aria-pressed="${t}">なぞる</button></div>
     <div class="kans">${Array.from({ length: 20 }, (_, g) => { const L = KANJI.slice(g * 10, g * 10 + 10); return `<section class="panel"><div class="kt"><h2>${g + 1}</h2><button class="sub" data-a="note" data-v="${L.map(x => x.k).join('')}">10字まとめて</button></div><div class="kg">${L.map(x => { const [a, b] = S.kj[x.k] || [0, 0]; return `<button class="klee ${b ? 'b' : a ? 'a' : ''}" data-a="note" data-v="${x.k}" aria-label="${x.k}${b ? '、見ないで書けた' : a ? '、なぞった' : ''}">${x.k}${b ? STAR : ''}</button>`; }).join('')}</div></section>`; }).join('')}</div>`;
   },
-  dex: () => picking ? V.pick() : `${head(`もふもふ図かん　${born().length} / ${STAGES.length}`)}${friends().length ? '<div class="row" style="margin-top:14px"><button class="sub gold" data-a="pick">島に出す子をえらぶ</button></div>' : ''}<div class="map" style="margin-top:14px">${STAGES.map(s => { const e = en(s.id), t = stageOf(e); return `<button class="st ${s.subj}" data-a="${t ? 'meet' : 'play'}" data-v="${s.id}"><span class="pic">${pic(s.i, t || 1, t ? '' : 'class="sil"')}</span><b>${t ? s.mon : '？？？'}</b><small>${t ? ['', '赤ちゃん', '大きくなった', '王さま'][t] : `「${s.name}」にいるよ`}</small>${growBar(e)}</button>`; }).join('')}</div>`,
+  dex: () => picking ? V.pick() : `${head(`もふもふ図かん　${born().length} / ${STAGES.length}`)}${friends().length ? '<div class="row" style="margin-top:14px"><button class="sub gold" data-a="pick">島に出す子をえらぶ</button></div>' : ''}<div class="map" style="margin-top:14px">${STAGES.map(s => { const e = en(s.id), t = stageOf(e); return `<button class="st ${s.subj}" data-a="${t ? 'meet' : 'play'}" data-v="${s.id}"><span class="pic">${pic(s.i, shape(s.id) || 1, t ? '' : 'class="sil"')}</span><b>${t ? s.mon : '？？？'}</b><small>${t ? STEP[t] : `「${s.name}」にいるよ`}</small>${growBar(e)}</button>`; }).join('')}</div>`,
   pick() {
     const L = isle(), all = friends(), card = k => {
       const s = STAGES.find(x => x.id === k), n = L.indexOf(k) + 1;
-      return `<button class="st ${s ? s.subj : ''} ${n ? 'on' : ''}" data-a="put" data-v="${k}" aria-pressed="${!!n}"><span class="pic">${n ? `<em class="pop">${n}</em>` : ''}${s ? pic(s.i, stageOf(en(k))) : art(prize(k))}</span><b>${s ? s.mon : prize(k).name}</b><small>${k === S.g.pal ? 'つれている子' : n ? '島にいるよ' : 'タッチでえらぶ'}</small></button>`;
+      return `<button class="st ${s ? s.subj : ''} ${n ? 'on' : ''}" data-a="put" data-v="${k}" aria-pressed="${!!n}"><span class="pic">${n ? `<em class="pop">${n}</em>` : ''}${s ? pic(s.i, shape(k)) : art(prize(k))}</span><b>${s ? s.mon : prize(k).name}</b><small>${k === S.g.pal ? 'つれている子' : n ? '島にいるよ' : 'タッチでえらぶ'}</small></button>`;
     };
     return `${head('島に出す子をえらぶ')}<div class="pk"><b class="pop">${L.length} / 7ひき</b>${S.isl.length ? '<button class="sub" data-a="omakase">おまかせにもどす</button>' : ''}<button class="big" data-a="picked">できた！</button></div>
     <p style="font-weight:800">1番の子がまん中に来て、ぼうしをかぶるよ。あいている場所には、ほかの子があそびに来るよ。</p>
@@ -236,13 +240,21 @@ const V = {
     const L = STAGES.filter(s => S.st[s.id]?.[1]).map(s => ({ s, p: Math.round(S.st[s.id][0] / S.st[s.id][1] * 100), n: S.st[s.id][1] })).sort((a, b) => a.p - b.p);
     return `${head('おうちの人へ')}<section class="panel"><h2>この1週間に解いた問題数</h2><div class="week">${w.map(([d, n]) => `<div>${n}<i style="height:${n / mx * 90 + 3}px"></i>${+d.slice(5, 7)}/${+d.slice(8)}</div>`).join('')}</div></section>
     <section class="panel"><h2>単元ごとの、1回目で正解した割合</h2>${L.length ? `<p style="margin-bottom:10px">低い順に並べています。上にある単元から一緒に見てあげてください。</p><div class="rep">${L.map(({ s, p, n }) => `<span>${s.name}</span>${bar(p, 0, 100)}<b>${p}%（${n}問）</b>`).join('')}</div>` : '<p>クエストを1回クリアすると、ここに表示されます。</p>'}</section>
-    <section class="panel"><h2>このアプリのしくみ</h2><p>1回は8問です。まちがえるとヒントが出て、2回まちがえた問題は解説のあと、最後にもう一度出ます。単元はどれでも選べるので、学校の進み方に合わせて使えます。漢字の「見ないで書く」は、字の形と書き順を別々に見ます。形が合っていれば正解とし、書き順がちがうときはお手本を見せます。「なぞる」は1画ずつ順番と向きを見ます。とめ、はね、はらいは判定しません。形の判定は目安なので、正しく書けているのに×になったときは「お手本と同じに書けていた」を押してください。</p><p style="margin-top:8px"><b>ガチャについて：</b>問題を解いてもらえる「星のかけら」（1回${PRICE}こ）か、毎日のミッションとレベルアップでもらえるチケットだけで引けます。お金を使うところはありません。期間限定の品はなく、出る割合はガチャの画面に書いてあります。${GACHA.LIMIT}回までに必ず最高ランクが出て、同じ品が出たときは交換用の「しずく」になります。</p><p style="margin-top:8px"><b>記録の保存先：</b>${{ ok: 'お使いのClaudeアカウント（ほかの端末でも続きから遊べます）', none: 'この端末の中（ホーム画面に追加して使うのがおすすめです）', err: '今はこのブラウザの中だけ（アカウントへの保存に失敗しました。開き直すと再度試します）', wait: '確認しています' }[cloud]}</p><p style="margin-top:8px"><b>書き順データ：</b><a href="https://kanjivg.tagaini.net/">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）から3年生の200字を取り出して使っています。教科書や学校で習う書き順とちがう場合は、学校のほうに合わせてください。</p></section>
+    <section class="panel"><h2>このアプリのしくみ</h2><p>1回は8問です。まちがえるとヒントが出て、2回まちがえた問題は解説のあと、最後にもう一度出ます。単元はどれでも選べるので、学校の進み方に合わせて使えます。漢字がわからないときは、「なぞっておぼえる」をやると先へ進み、その字は「まちがい直し」に入ります。漢字の「見ないで書く」は、字の形と書き順を別々に見ます。形が合っていれば正解とし、書き順がちがうときはお手本を見せます。「なぞる」は1画ずつ順番と向きを見ます。とめ、はね、はらいは判定しません。形の判定は目安なので、正しく書けているのに×になったときは「お手本と同じに書けていた」を押してください。</p><p style="margin-top:8px"><b>ガチャについて：</b>問題を解いてもらえる「星のかけら」（1回${PRICE}こ）か、毎日のミッションとレベルアップでもらえるチケットだけで引けます。お金を使うところはありません。期間限定の品はなく、出る割合はガチャの画面に書いてあります。${GACHA.LIMIT}回までに必ず最高ランクが出て、同じ品が出たときは交換用の「しずく」になります。</p><p style="margin-top:8px"><b>記録の保存先：</b>${{ ok: 'お使いのClaudeアカウント（ほかの端末でも続きから遊べます）', none: 'この端末の中（ホーム画面に追加して使うのがおすすめです）', err: '今はこのブラウザの中だけ（アカウントへの保存に失敗しました。開き直すと再度試します）', wait: '確認しています' }[cloud]}</p><p style="margin-top:8px"><b>書き順データ：</b><a href="https://kanjivg.tagaini.net/">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）から3年生の200字を取り出して使っています。教科書や学校で習う書き順とちがう場合は、学校のほうに合わせてください。</p></section>
     <section class="panel"><h2>記録のバックアップと引っこし</h2><p>記録を文字にしてコピーし、メモなどに貼っておけます。新しい端末では、その文字を貼って読みこみます。今の記録は置きかわります。</p><textarea id="bk" rows="3" aria-label="記録の文字" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="row"><button class="sub" data-a="copy">記録をコピー</button><button class="sub" data-a="load">貼った記録を読みこむ</button></div></section>
     <section class="row"><button class="sub" data-a="reset">${sure ? '本当に全部消す（元に戻せません）' : '記録を消して最初から'}</button>${sure ? '<button class="sub" data-a="go" data-v="adult">やめる</button>' : ''}</section>`;
   },
 };
 function nav() { $('#nav').innerHTML = Q ? '' : `<nav>${[['home', 'しま'], ['map', 'ぼうけん'], ['kan', '漢字'], ['dex', '図かん'], ['gacha', 'ガチャ'], ['shop', 'おみせ']].map(([v, t]) => `<button data-a="go" data-v="${v}" ${v === view ? 'aria-current="page"' : ''}>${IC[v]}${t}${v === 'gacha' && S.g.tk ? '<i aria-label="チケットあり"></i>' : ''}</button>`).join('')}</nav>`; }
-function show(v) { $('#gs')?.remove(); skin(v === 'home'); view = v; Q = null; bits = []; app.className = ''; app.innerHTML = V[v](); nav(); scrollTo(0, 0); }
+// 図かんでタッチした子の大きな絵と、見た目のきりかえ
+function card(v) {
+  const s = STAGES.find(x => x.id === v), e = en(v), t = stageOf(e), l = shape(v), y = $('#md'); y?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="md" data-a="mdx"><div class="panel ${y ? '' : 'in'}" data-a="nop" role="dialog" aria-modal="true" aria-label="${s.mon}"><button class="ib" data-a="mdx" aria-label="とじる">${IC.x}</button>
+  <h2>${s.mon}</h2><div class="hero">${pic(s.i, l)}</div><p>${t > 2 ? '「さいこうのなかまだよ！」' : `「あと${GROW[t] - e}ポイントで、大きくなるよ！」`}</p>${growBar(e)}
+  <h3>見た目をえらぶ</h3><div class="lk">${[1, 2, 3].map(n => `<button class="st ${s.subj} ${n === l ? 'on' : ''}" data-a="look" data-v="${v}:${n}" ${n > t ? 'disabled' : `aria-pressed="${n === l}"`}><span class="pic">${pic(s.i, n, n > t ? 'class="sil"' : '')}</span><b>${n > t ? 'まだだよ' : ['', '赤ちゃん', '大きいすがた', '王さま'][n]}</b></button>`).join('')}</div><p><small>見た目をかえても、育てた分はへらないよ。</small></p></div></div>`);
+  $('#md .ib').focus({ preventScroll: true });
+}
+function show(v) { $('#gs')?.remove(); $('#md')?.remove(); skin(v === 'home'); view = v; Q = null; bits = []; app.className = ''; app.innerHTML = V[v](); nav(); scrollTo(0, 0); }
 
 /* ---------- クエスト ---------- */
 function start(id) {
@@ -266,7 +278,7 @@ function draw() {
   const q = cur(), rv = Q.id === 'rv', s = STAGES.find(x => x.id === (rv ? q.sid : Q.id)); Q.tries = 0; Q.lock = false; Q.hold = ''; Q.perfect = false; Q.in = q.t === 'num' ? q.a.map(() => '') : []; Q.sl = 0; Q.bad = [];
   app.className = 'play';
   app.innerHTML = `<header><button class="ib" data-a="go" data-v="${Q.note ? 'kan' : 'map'}" aria-label="やめてもどる">${IC.x}</button><h1>${rv ? 'まちがい直し' : Q.note ? '漢字ノート' : s.name}</h1>${chips()}</header>
-  <div id="scene" class="${q.t === 'trace' || q.t === 'blind' ? 'low' : ''} ${Q.combo >= 5 ? 'fever' : ''}"><div id="hp" aria-label="${Q.goal}問のうち${Q.done}問できた">${Array.from({ length: Q.goal }, (_, i) => `<i class="${i < Q.done ? 'on' : ''}"></i>`).join('')}</div><div id="combo" class="pop"></div><div id="me">${mate(s.i, stageOf(en(s.id)))}</div><div id="foe">${FOE}</div></div>
+  <div id="scene" class="${q.t === 'trace' || q.t === 'blind' ? 'low' : ''} ${Q.combo >= 5 ? 'fever' : ''}"><div id="hp" aria-label="${Q.goal}問のうち${Q.done}問できた">${Array.from({ length: Q.goal }, (_, i) => `<i class="${i < Q.done ? 'on' : ''}"></i>`).join('')}</div><div id="combo" class="pop"></div><div id="me">${mate(s.i, shape(s.id))}</div><div id="foe">${FOE}</div></div>
   <div id="card">${q.p ? `<div class="pas">${rich(q.p)}</div>` : ''}<div id="q" class="${q.big || q.t === 'trace' || q.t === 'blind' ? 'klee' : ''}">${rich(q.q)}</div><div class="fig">${q.fig && FIG[q.fig.k] ? FIG[q.fig.k](q.fig) : ''}</div><div id="in"></div><div id="fb" role="status"></div></div>`;
   if (q.aux) $('#combo').textContent = 'なぞっておぼえよう'; else if (q.rv) $('#combo').textContent = 'リベンジ！';
   nav(); input(); scrollTo(0, 0);
@@ -386,9 +398,10 @@ function answer() { // 2回まちがえたとき、「わからない」のと�
   fb.innerHTML = `答えは <b class="klee" style="font-size:30px">${esc(q.w)}</b>（${esc(q.wr)}）<div class="row" style="margin-top:8px"><button class="big" data-a="learn">なぞっておぼえる</button>${wrote ? '<button class="sub" data-a="same">お手本と同じに書けていた</button>' : ''}</div>`;
   pen.model(); fb.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
+const dots = () => document.querySelectorAll('#hp i').forEach((x, i) => x.classList.toggle('on', i < Q.done));
 async function judge(ok, opt) {
   const q = cur(), me = Q, fb = $('#fb'); if (Q.lock) return;
-  if (q.aux) { Q.lock = true; sfx.ok(1); Q.coins++; if (q.last) Q.done++; save(); fb.className = 'good'; fb.textContent = 'おぼえたかな？ あとで、見ないで書いてみよう。　星のかけら＋1'; await wait(1300); if (Q === me && cur() === q) next(); return; }
+  if (q.aux) { Q.lock = true; sfx.ok(1); Q.coins++; Q.done++; save(); dots(); $('#me').classList.add('hit'); $('#foe').classList.add(Q.done >= Q.goal ? 'gone' : 'hit'); fb.className = 'good'; fb.textContent = 'おぼえたかな？ こんどは「まちがい直し」で、見ないで書いてみよう。　星のかけら＋1'; await wait(1300); if (Q === me && cur() === q) next(); return; }
   if (!ok) {
     Q.tries++; sfx.no(); if (opt != null) Q.bad.push(opt);
     const only = q.t === 'ch' && q.opts.length - Q.bad.length < 2;
@@ -408,7 +421,7 @@ async function judge(ok, opt) {
   const c = Q.combo, gain = (first ? 2 : 1) * (c >= 5 ? 2 : 1) + (q.rv || Q.id === 'rv' ? 2 : 0) + (kaki && Q.perfect && !Q.tries ? 3 : 0); Q.coins += gain; if (first) Q.first++;
   tally(q, first ? 1 : 0, !!q.rv); if (Q.id === 'rv' && first) S.miss = S.miss.filter(m => m.q + m.a !== q.q + q.a);
   save(); sfx.ok(c); burst(c >= 5 ? 60 : 22, .5, .25); input();
-  document.querySelectorAll('#hp i').forEach((x, i) => x.classList.toggle('on', i < Q.done));
+  dots();
   $('#me').classList.add('hit'); $('#foe').classList.add(Q.done >= Q.goal ? 'gone' : 'hit'); if (c >= 5) $('#scene').classList.add('fever');
   const cb = $('#combo'); cb.textContent = kaki && Q.perfect && !Q.tries ? (q.t === 'blind' ? '見ないでパーフェクト！' : '書き順パーフェクト！') : q.rv ? 'リベンジせいこう！' : c >= 5 ? `フィーバー！ ${c}れんぞく` : c >= 2 ? `${c}れんぞく！` : pick(['せいかい！', 'その調子！', 'やったね！']); cb.classList.add('in');
   fb.className = 'good'; fb.innerHTML = `${rich(q.e)}　星のかけら＋${gain}`;
@@ -430,7 +443,8 @@ async function finish() {
   S.coins += got; S.g.tk += tk;
   const ks = Object.keys(S.days).sort(); while (ks.length > 60) delete S.days[ks.shift()];
   save();
-  const nowS = rv ? 0 : stageOf(en(Q.id)), up = nowS > oldS, i = rv ? (born()[0]?.i ?? 0) : s.i, face = rv ? (born()[0] ? stageOf(en(born()[0].id)) : 0) : oldS;
+  const nowS = rv ? 0 : stageOf(en(Q.id)), up = nowS > oldS, i = rv ? (born()[0]?.i ?? 0) : s.i, face = rv ? (born()[0] ? shape(born()[0].id) : 0) : shape(Q.id, oldS);
+  if (up && S.look[Q.id]) { delete S.look[Q.id]; save(); } // 育ったら、新しいすがたを見せる
   const left = nowS < 3 && !rv ? GROW[nowS] - en(Q.id) : 0;
   app.innerHTML = `<div class="res"><h2 id="rt">${all ? 'クエストクリア！' : Q.done ? `${Q.done}問できたよ！` : 'また、ちょうせんしてね'}</h2><div id="hero">${pic(i, face)}</div><p id="rm" style="font-weight:800"></p>${cut > 0 ? `<p class="tk" style="font-size:17px;font-weight:800">とばした${cut}問は、ごほうびに入っていないよ。${Q.goal > 4 || rv ? 'ぜんぶやると、クエストクリア！' : ''}</p>` : ''}
   ${rv ? '' : `<div style="width:min(420px,100%)"><div class="bar" style="height:22px"><i id="gb" style="width:${(old - (GROW[oldS - 1] || 0)) / ((GROW[oldS] || old || 1) - (GROW[oldS - 1] || 0)) * 100}%"></i></div></div>`}
@@ -551,6 +565,8 @@ const ACT = {
   tab: v => { S.tab = v; sfx.tap(); save(); show('map'); },
   play: v => { sfx.tap(); start(v); },
   snd: (v, b) => { S.snd = !S.snd; save(); sfx.ok(0); b.innerHTML = S.snd ? IC.on : IC.off; b.setAttribute('aria-label', S.snd ? '音を消す' : '音を出す'); },
+  nop: () => {}, mdx: () => { const y = scrollY; sfx.tap(); show('dex'); scrollTo(0, y); },
+  look: v => { const [id, n] = v.split(':'), t = stageOf(en(id)); if (+n > t) return; if (+n === t) delete S.look[id]; else S.look[id] = +n; save(); sfx.ok(+n); card(id); },
   hop: (v, b) => { b.classList.remove('jump'); b.getBoundingClientRect(); b.classList.add('jump'); setTimeout(() => b.classList.remove('jump'), 700); sfx.ok(2); if (prize(v)) return say(`${prize(v).name}「${GACHA.SAY[prize(v).key]}」`); const s = STAGES[v]; say(en(s.id) >= 8 ? `${s.mon}「${pick(LINES)}」` : 'たまごが、ぼうけんをまっている…'); },
   pick: () => { picking = true; sfx.tap(); show('dex'); },
   put: v => {
@@ -560,7 +576,7 @@ const ACT = {
   },
   omakase: () => { S.isl = []; sfx.tap(); save(); show('dex'); say('おまかせにもどしたよ'); },
   picked: () => { picking = false; sfx.ok(4); show('home'); burst(60); },
-  meet: v => { const s = STAGES.find(x => x.id === v), e = en(v), t = stageOf(e); sfx.ok(3); burst(20, .5, .5); say(t > 2 ? `${s.mon}「さいこうのなかまだよ！」` : `${s.mon}「あと${GROW[t] - e}ポイントで、大きくなるよ！」`); },
+  meet: v => { sfx.ok(3); burst(20, .5, .5); card(v); },
   buy: v => { const i = ITEMS[v]; if (S.items.includes(i.i)) return show('home'); if (S.coins < i.p) { sfx.no(); return say(`あと${i.p - S.coins}こ。クエストで集めよう！`); } S.coins -= i.p; S.items.push(i.i); save(); sfx.coin(); show('home'); burst(80); say(`${i.n}が、島にできたよ！`); },
   poke: () => poke?.(), gskip: () => { fast = true; poke?.(); },
   pull: v => {
@@ -586,19 +602,20 @@ const ACT = {
   tok: () => { const q = cur(); if (Q.lock) return; if (Q.in.length < q.n) return say(`${q.n}まい ならべてね`); const ok = Q.in.map(i => q.tiles[i]).join('') === q.a; if (!ok) Q.in = []; judge(ok); },
   done: () => check(), undo: () => { if (pen?.undo && !Q.lock) pen.undo(); }, giveup: () => { if (!Q.lock) { pen.L = []; answer(); } },
   same: () => { Q.lock = false; Q.tries = 1; Q.hold = ''; kjAdd(cur().a, 1); judge(true); },
-  learn: () => { const q = cur(), n = q.rv || 0, x = KANJI.find(x => x.k === q.a); sfx.tap(); Q.combo = 0; tally(q, 0); if (n < 2) Q.L.push({ ...q, rv: n + 1 }); Q.L.splice(Q.i + 1, 0, { ...KQ.trace(x), sid: q.sid, aux: 1, last: n > 1 }); save(); next(); },
+  learn: () => { const q = cur(), x = KANJI.find(x => x.k === q.a); sfx.tap(); Q.combo = 0; tally(q, 0); Q.L.splice(Q.i + 1, 0, { ...KQ.trace(x), sid: q.sid, aux: 1, from: q }); save(); next(); },
   km: v => { S.km = v; sfx.tap(); const y = scrollY; save(); show('kan'); scrollTo(0, y); },
   note: v => { sfx.tap(); note(v, S.km); }, again: () => { sfx.tap(); note(Q.note, Q.mode); },
   copy: async () => { const t = $('#bk'); t.value = JSON.stringify(S); t.select(); try { await navigator.clipboard.writeText(t.value); say('コピーしました。メモなどに貼って保存してください'); } catch { say('文字を長押しして、コピーしてください'); } },
   load: () => { const T = restore($('#bk').value); if (!T) return say('記録の文字を読みとれませんでした'); S = T; save(); show('home'); say('記録を読みこみました'); },
   wipe: () => { if (pen && !Q.lock) pen.reset(); },
   demo: () => { if (pen && !Q.lock) { sfx.tap(); $('#fb').textContent = ''; pen.demo(); } },
-  skip: () => { if (Q.lock) return; Q.lock = true; const q = cur(); sfx.tap(); if (!q.aux || q.last) say('とばした問題は、やった数に入らないよ'); next(); }, // Q.done をふやさないので、ごほうびにも成長にも入らない
+  skip: () => { if (Q.lock) return; Q.lock = true; const q = cur(); sfx.tap(); if (q.from && (q.from.rv || 0) < 2) Q.L.push({ ...q.from, rv: (q.from.rv || 0) + 1 }); else say('とばした問題は、やった数に入らないよ'); next(); }, // なぞる練習をとばしたら、同じ漢字をあとでもう一度出す。 // Q.done をふやさないので、ごほうびにも成長にも入らない
   next: () => { sfx.tap(); Q.done >= Q.goal && Q.i + 1 >= Q.L.length ? finish() : next(); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('keydown', e => {
   if ($('#gs') && !e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return poke?.(); }
+  if (e.key === 'Escape' && $('#md')) return ACT.mdx();
   if (!Q || e.ctrlKey || e.metaKey || e.altKey || !$('#q')) return; const nx = $('[data-a=next]');
   if (nx) { if (e.key === 'Enter') { e.preventDefault(); ACT.next(); } return; }
   const q = cur();
