@@ -86,6 +86,9 @@ nav svg{width:28px;height:28px}nav [aria-current=page]{background:var(--sun)}
 #scene.fever{background:linear-gradient(#ffb52e,#ffe99a 74%,#7fcb57 74%)}
 #me,#foe{position:absolute;bottom:14px;width:112px;height:112px}#me{left:7%}#foe{right:7%}
 #me.hit{animation:dash .55s}#foe.hit{animation:shake .55s}#foe.gone{animation:gone .8s forwards}
+#foe .x{display:none}#foe.hit .x,#foe.gone .x{display:inline}#foe.hit .n,#foe.gone .n{display:none}#combo small{display:block;font-size:.72em;line-height:1.3}
+#foe .b{transform-origin:50px 90px;animation:bob 2.4s ease-in-out infinite}#foe.f1 .b{animation:fuwa 2.8s ease-in-out infinite}#foe.f0 .b{animation:none}@keyframes fuwa{50%{transform:translateY(-6px)}}
+#foe.f1.gone{animation:kie .8s forwards}@keyframes kie{30%{transform:scale(1.2,.8)}to{transform:translateY(-90px) scale(.5,1.6);opacity:0}}#foe.f2.hit{animation:pecha .55s}@keyframes pecha{30%{transform:scale(1.25,.55)}60%{transform:scale(.85,1.2)}}#foe.hit,#foe.gone{transform-origin:50% 90%}
 @keyframes dash{40%{transform:translate(50px,-22px) rotate(10deg)}}
 @keyframes shake{20%,60%{transform:translateX(14px) rotate(8deg)}40%,80%{transform:translateX(-8px)}}
 @keyframes gone{to{transform:translate(80px,-160px) scale(.1) rotate(200deg);opacity:0}}
@@ -178,11 +181,11 @@ nav i{position:absolute;top:4px;right:calc(50% - 24px);width:14px;height:14px;bo
 .ten .on{background:#e4f3ff;color:var(--ink);animation:appear2 .35s}.ten .on.r1{background:#ffeeb0}.ten .on.r2{background:#ffc9e8}.ten .on.r3{background:linear-gradient(120deg,#ffb4c4,#ffeb99,#b2eec7,#b5d3ff,#d6bbff)}.ten em{position:absolute;left:8px;top:4px;font-style:normal;font-size:18px;z-index:1}.ten b{font-size:clamp(11px,1.7vw,15px);line-height:1.25}.ten i{font-size:12px;padding:1px 8px}@keyframes appear2{0%{transform:rotateY(90deg)}}
 @media(max-width:600px){.gu{grid-template-columns:repeat(3,minmax(0,100px))}.ten{grid-template-columns:repeat(3,minmax(0,120px));gap:6px}.ten .c{aspect-ratio:.95}.ten .c>svg{width:62%}#gx{gap:8px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
-@media(max-width:480px){#scene{height:124px}#me,#foe{width:92px;height:92px}#card{padding:12px 12px 16px}header h1{font-size:17px;flex-basis:100%}#app.play header h1{flex-basis:0}.pad{gap:6px}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.rep{grid-template-columns:minmax(0,8em) 1fr auto}}
+@media(max-width:480px){#scene{height:124px}#combo small{font-size:13px}#me,#foe{width:92px;height:92px}#card{padding:12px 12px 16px}header h1{font-size:17px;flex-basis:100%}#app.play header h1{flex-basis:0}.pad{gap:6px}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.rep{grid-template-columns:minmax(0,8em) 1fr auto}}
 @supports not (aspect-ratio:1){.stamps i{width:52px;height:52px}.kg button{min-height:58px}.orb{height:min(230px,46vmin)}.ten .c{min-height:176px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="app"></main><div id="nav"></div><div id="say" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
-<script src="questions.js?v=c54586f074"></script><script src="strokes.js?v=c54586f074"></script><script src="kaki.js?v=c54586f074"></script><script src="mofu.js?v=c54586f074"></script><script src="sodachi.js?v=c54586f074"></script><script src="sodachi-m.js?v=c54586f074"></script><script src="sodachi-k.js?v=c54586f074"></script><script src="gacha.js?v=c54586f074"></script><script src="game.js?v=c54586f074"></script>
+<script src="questions.js?v=179ab90097"></script><script src="strokes.js?v=179ab90097"></script><script src="kaki.js?v=179ab90097"></script><script src="mofu.js?v=179ab90097"></script><script src="sodachi.js?v=179ab90097"></script><script src="sodachi-m.js?v=179ab90097"></script><script src="sodachi-k.js?v=179ab90097"></script><script src="gacha.js?v=179ab90097"></script><script src="game.js?v=179ab90097"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body></html>
