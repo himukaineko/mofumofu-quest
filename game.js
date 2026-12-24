@@ -138,18 +138,32 @@ const pic = (i, s, at = '') => `<svg viewBox="${s && SODACHI[STAGES[i].id] ? '-9
 const FOE = `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="32" ry="4" fill="#0002"/><path d="M24 84C4 84 4 58 20 56 14 34 40 24 50 36 62 18 90 32 82 54c18 4 14 30-6 30z" fill="#8595b5"/><path d="M24 84C14 84 9 77 9 70c16 8 60 8 76-14 11 8 8 28-9 28z" fill="#65749a"/><g fill="#fff"><circle cx="38" cy="58" r="8"/><circle cx="62" cy="58" r="8"/></g><g fill="#16324a"><circle cx="37" cy="60" r="4"/><circle cx="60" cy="60" r="4"/></g><path d="M28 48l14 4M72 48l-14 4" stroke="#16324a" stroke-width="4" stroke-linecap="round"/><path d="M42 75q8-7 16 0" stroke="#16324a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z" fill="#ffd53d" stroke="#c98a10" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const ic = p => `<svg viewBox="0 0 24 24" fill="none" stroke="#16324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC = { home: ic('<path d="M3 12l9-8 9 8M6 10v10h12V10"/>'), map: ic('<path d="M6 21V4l12 5-12 5"/>'), kan: ic('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M12 20h8"/>'), dex: ic('<path d="M4 4h7v16H4zM13 4h7v16h-7z"/>'), gacha: ic('<path d="M12 3c5 0 8 7 8 11a8 7 0 0 1-16 0c0-4 3-11 8-11zM5 12l4 2 3-3 3 3 4-2"/>'), shop: ic('<path d="M4 9h16l-2 11H6zM8 9a4 4 0 0 1 8 0"/>'), on: ic('<path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6"/>'), off: ic('<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>'), x: ic('<path d="M5 5l14 14M19 5L5 19"/>'), adult: ic('<path d="M5 20V10M12 20V4M19 20v-7"/>') };
+const IC = { home: ic('<path d="M3 12l9-8 9 8M6 10v10h12V10"/>'), map: ic('<path d="M6 21V4l12 5-12 5"/>'), kan: ic('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M12 20h8"/>'), dex: ic('<path d="M4 4h7v16H4zM13 4h7v16h-7z"/>'), gacha: ic('<path d="M12 3c5 0 8 7 8 11a8 7 0 0 1-16 0c0-4 3-11 8-11zM5 12l4 2 3-3 3 3 4-2"/>'), shop: ic('<path d="M12 21v-6M12 15a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM12 12l3-3M4 21h16"/>'), on: ic('<path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6"/>'), off: ic('<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>'), x: ic('<path d="M5 5l14 14M19 5L5 19"/>'), adult: ic('<path d="M5 20V10M12 20V4M19 20v-7"/>') };
 // 島のかざり。x,y は島の絵での左上、w は大きさ
 const ITEMS = [
-  ['花ばたけ', 20, 362, 254, 72, '<g stroke="#43a340" stroke-width="3"><path d="M20 94V72M42 96V66M64 95V74M84 96V68"/></g><g fill="#ff6b86"><circle cx="20" cy="66" r="10"/><circle cx="64" cy="68" r="10"/></g><g fill="#fff"><circle cx="42" cy="60" r="10"/><circle cx="84" cy="62" r="10"/></g><g fill="#ffd53d"><circle cx="20" cy="66" r="4"/><circle cx="42" cy="60" r="4"/><circle cx="64" cy="68" r="4"/><circle cx="84" cy="62" r="4"/></g>'],
-  ['りんごの木', 40, 100, 130, 135, '<path d="M44 96V60h12v36z" fill="#9a6237"/><circle cx="50" cy="38" r="32" fill="#5dbb3f"/><path d="M81 32a32 32 0 0 1-58 23c20 8 48 2 58-23z" fill="#3f9a35"/><g fill="#e23b52"><circle cx="36" cy="32" r="6"/><circle cx="60" cy="24" r="6"/><circle cx="58" cy="50" r="6"/></g>'],
-  ['まるいお池', 60, 212, 176, 116, '<ellipse cx="50" cy="78" rx="46" ry="16" fill="#e6d3a3"/><ellipse cx="50" cy="77" rx="41" ry="13" fill="#46bfe8"/><path d="M22 74q8-4 16 0M52 82q8-4 18 0" stroke="#fff" stroke-width="3" fill="none"/>'],
-  ['赤いやねの家', 90, 455, 122, 145, '<path d="M18 46h64v50H18z" fill="#fff4d6"/><path d="M66 46h16v50H66z" fill="#ecd8a4"/><path d="M8 50L50 12l42 38z" fill="#e23b52"/><path d="M50 12l42 38H72z" fill="#a8213a"/><path d="M42 96V68h18v28z" fill="#9a6237"/><circle cx="32" cy="60" r="7" fill="#46bfe8"/>'],
-  ['にじ', 120, 205, 30, 300, '<g fill="none" stroke-width="5"><path d="M8 92a42 42 0 0 1 84 0" stroke="#e23b52"/><path d="M13 92a37 37 0 0 1 74 0" stroke="#ff9a57"/><path d="M18 92a32 32 0 0 1 64 0" stroke="#ffd53d"/><path d="M23 92a27 27 0 0 1 54 0" stroke="#6fcf5c"/><path d="M28 92a22 22 0 0 1 44 0" stroke="#59b8f0"/></g>'],
-  ['ふうしゃ', 160, 230, 105, 140, '<path d="M38 96l6-54h12l6 54z" fill="#fff"/><path d="M54 42l8 54H50z" fill="#cfe6ee"/><g fill="#ff9a57" stroke="#dc6c2c" stroke-width="2"><path d="M50 42L42 8h14zM50 42l34-8v14zM50 42l8 34H44zM50 42l-34 8V36z"/></g><circle cx="50" cy="42" r="5" fill="#16324a"/>'],
-  ['ききゅう', 200, 560, 66, 130, '<path d="M50 6c22 0 32 16 32 30S64 66 58 72H42C36 66 18 50 18 36S28 6 50 6z" fill="#ffd53d"/><path d="M50 6c10 0 14 16 14 30s-5 30-8 36H44c-3-6-8-22-8-36S40 6 50 6z" fill="#e23b52"/><path d="M42 72l2 10M58 72l-2 10" stroke="#16324a" stroke-width="2"/><path d="M41 82h18l-2 13H43z" fill="#9a6237"/>'],
-  ['星のとう', 260, 335, 78, 155, '<path d="M36 96V36h28v60z" fill="#ffe3e8"/><path d="M54 36h10v60H54z" fill="#ff9db0"/><path d="M30 38L50 14l20 24z" fill="#2f9fd0"/><path d="M50 0l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd53d"/><circle cx="50" cy="52" r="6" fill="#16324a"/><path d="M43 96V78h14v18z" fill="#a8213a"/>'],
-].map(([n, p, x, y, w, svg], i) => ({ i, n, p, x, y, w, svg }));
+  ['花ばたけ', 362, 254, 72, '<g stroke="#43a340" stroke-width="3"><path d="M20 94V72M42 96V66M64 95V74M84 96V68"/></g><g fill="#ff6b86"><circle cx="20" cy="66" r="10"/><circle cx="64" cy="68" r="10"/></g><g fill="#fff"><circle cx="42" cy="60" r="10"/><circle cx="84" cy="62" r="10"/></g><g fill="#ffd53d"><circle cx="20" cy="66" r="4"/><circle cx="42" cy="60" r="4"/><circle cx="64" cy="68" r="4"/><circle cx="84" cy="62" r="4"/></g>'],
+  ['りんごの木', 100, 130, 135, '<path d="M44 96V60h12v36z" fill="#9a6237"/><circle cx="50" cy="38" r="32" fill="#5dbb3f"/><path d="M81 32a32 32 0 0 1-58 23c20 8 48 2 58-23z" fill="#3f9a35"/><g fill="#e23b52"><circle cx="36" cy="32" r="6"/><circle cx="60" cy="24" r="6"/><circle cx="58" cy="50" r="6"/></g>'],
+  ['まるいお池', 212, 176, 116, '<ellipse cx="50" cy="78" rx="46" ry="16" fill="#e6d3a3"/><ellipse cx="50" cy="77" rx="41" ry="13" fill="#46bfe8"/><path d="M22 74q8-4 16 0M52 82q8-4 18 0" stroke="#fff" stroke-width="3" fill="none"/>'],
+  ['赤いやねの家', 455, 122, 145, '<path d="M18 46h64v50H18z" fill="#fff4d6"/><path d="M66 46h16v50H66z" fill="#ecd8a4"/><path d="M8 50L50 12l42 38z" fill="#e23b52"/><path d="M50 12l42 38H72z" fill="#a8213a"/><path d="M42 96V68h18v28z" fill="#9a6237"/><circle cx="32" cy="60" r="7" fill="#46bfe8"/>'],
+  ['にじ', 205, 30, 300, '<g fill="none" stroke-width="5"><path d="M8 92a42 42 0 0 1 84 0" stroke="#e23b52"/><path d="M13 92a37 37 0 0 1 74 0" stroke="#ff9a57"/><path d="M18 92a32 32 0 0 1 64 0" stroke="#ffd53d"/><path d="M23 92a27 27 0 0 1 54 0" stroke="#6fcf5c"/><path d="M28 92a22 22 0 0 1 44 0" stroke="#59b8f0"/></g>'],
+  ['ふうしゃ', 230, 105, 140, '<path d="M38 96l6-54h12l6 54z" fill="#fff"/><path d="M54 42l8 54H50z" fill="#cfe6ee"/><g fill="#ff9a57" stroke="#dc6c2c" stroke-width="2"><path d="M50 42L42 8h14zM50 42l34-8v14zM50 42l8 34H44zM50 42l-34 8V36z"/></g><circle cx="50" cy="42" r="5" fill="#16324a"/>'],
+  ['ききゅう', 560, 66, 130, '<path d="M50 6c22 0 32 16 32 30S64 66 58 72H42C36 66 18 50 18 36S28 6 50 6z" fill="#ffd53d"/><path d="M50 6c10 0 14 16 14 30s-5 30-8 36H44c-3-6-8-22-8-36S40 6 50 6z" fill="#e23b52"/><path d="M42 72l2 10M58 72l-2 10" stroke="#16324a" stroke-width="2"/><path d="M41 82h18l-2 13H43z" fill="#9a6237"/>'],
+  ['星のとう', 335, 78, 155, '<path d="M36 96V36h28v60z" fill="#ffe3e8"/><path d="M54 36h10v60H54z" fill="#ff9db0"/><path d="M30 38L50 14l20 24z" fill="#2f9fd0"/><path d="M50 0l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd53d"/><circle cx="50" cy="52" r="6" fill="#16324a"/><path d="M43 96V78h14v18z" fill="#a8213a"/>'],
+].map(([n, x, y, w, svg], i) => ({ i, n, x, y, w, svg }));
+// かざりがもらえる もくひょう（かんたんな順）: [かざりの番号, もくひょう, いくつで, いまの数]
+const kings = () => STAGES.filter(s => stageOf(en(s.id)) > 2).length;
+const WAY = [
+  [0, 'もふもふを1ぴき かえす', 1, () => born().length],
+  [1, 'スタンプを1こ あつめる', 1, () => S.stamps],
+  [2, '1回で正かいを50問', 50, () => Object.values(S.st).reduce((a, x) => a + x[0], 0)],
+  [3, 'もふもふを5ひき かえす', 5, () => born().length],
+  [6, '王さまを1ぴき 育てる', 1, kings],
+  [4, 'スタンプを5こ あつめる', 5, () => S.stamps],
+  [5, '漢字30字を 見ないで書く', 30, () => Object.values(S.kj).filter(a => a[1] > 0).length],
+  [7, '王さまを5ひき 育てる', 5, kings],
+];
+// もくひょうをこえたかざりを島に足して、新しくもらった番号を返す
+function grant() { const L = WAY.filter(([k, , need, f]) => !S.items.includes(k) && f() >= need).map(w => w[0]); if (L.length) { S.items.push(...L); save(); } return L; }
 
 const friends = () => [...born().map(s => s.id), ...GACHA.PRIZES.filter(p => p.kind === 'mofu' && S.g.own[p.id]).map(p => p.id)]; // 島に出られる子みんな
 const isle = () => { const L = friends(); return [...new Set([S.g.pal, ...S.isl])].filter(k => L.includes(k)).slice(0, 7); }; // かならず島にいる子。つれている子が先頭
@@ -234,7 +248,7 @@ const V = {
     <p class="gd"><b>あつめたもの ${got} / ${A.PRIZES.length}</b><b>星のしずく ${g.drop}こ</b><span>同じものが出たら、しずくになるよ。ためると、ほしいものとこうかんできる。</span></p>
     ${[['mofu', 'ガチャのもふもふ'], ['hat', 'ぼうし・かざり'], ['sky', '島の空']].map(([k, t]) => `<section><h2>${t}</h2><div class="map">${A.PRIZES.filter(p => p.kind === k).sort((a, b) => b.rank - a.rank).map(card).join('')}</div></section>`).join('')}`;
   },
-  shop: () => `${head('島のおみせ')}<p style="margin-top:8px;font-weight:800">星のかけらで、島をにぎやかにしよう。</p><div class="map shop" style="margin-top:14px">${ITEMS.map(i => { const h = S.items.includes(i.i); return `<button class="st" data-a="buy" data-v="${i.i}"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true">${i.svg}</svg></span><b>${i.n}</b><small>${h ? '島にあるよ' : S.coins >= i.p ? `${i.p}こで こうかん` : `あと${i.p - S.coins}こ`}</small></button>`; }).join('')}</div>`,
+  shop: () => `${head(`島のかざり　${S.items.length} / ${ITEMS.length}`)}<p style="margin-top:8px;font-weight:800">もくひょうをクリアすると、島にかざりがふえるよ！ 星のかけらは、つかわないよ。</p><div class="map shop" style="margin-top:14px">${WAY.map(([k, t, need, f]) => { const i = ITEMS[k], h = S.items.includes(k), v = Math.min(f(), need); return `<button class="st ${h ? 'has' : ''}" data-a="deco" data-v="${k}"><span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true">${i.svg}</svg></span><b>${i.n}</b><small>${h ? '島にあるよ' : `${t}<br><b>${v} / ${need}</b>`}</small>${bar(h ? 1 : v, 0, h ? 1 : need)}</button>`; }).join('')}</div>`,
   adult() {
     const w = [-6, -5, -4, -3, -2, -1, 0].map(o => [day(o), S.days[day(o)]?.n || 0]), mx = Math.max(8, ...w.map(x => x[1]));
     const L = STAGES.filter(s => S.st[s.id]?.[1]).map(s => ({ s, p: Math.round(S.st[s.id][0] / S.st[s.id][1] * 100), n: S.st[s.id][1] })).sort((a, b) => a.p - b.p);
@@ -245,7 +259,7 @@ const V = {
     <section class="row"><button class="sub" data-a="reset">${sure ? '本当に全部消す（元に戻せません）' : '記録を消して最初から'}</button>${sure ? '<button class="sub" data-a="go" data-v="adult">やめる</button>' : ''}</section>`;
   },
 };
-function nav() { $('#nav').innerHTML = Q ? '' : `<nav>${[['home', 'しま'], ['map', 'ぼうけん'], ['kan', '漢字'], ['dex', '図かん'], ['gacha', 'ガチャ'], ['shop', 'おみせ']].map(([v, t]) => `<button data-a="go" data-v="${v}" ${v === view ? 'aria-current="page"' : ''}>${IC[v]}${t}${v === 'gacha' && S.g.tk ? '<i aria-label="チケットあり"></i>' : ''}</button>`).join('')}</nav>`; }
+function nav() { $('#nav').innerHTML = Q ? '' : `<nav>${[['home', 'しま'], ['map', 'ぼうけん'], ['kan', '漢字'], ['dex', '図かん'], ['gacha', 'ガチャ'], ['shop', 'かざり']].map(([v, t]) => `<button data-a="go" data-v="${v}" ${v === view ? 'aria-current="page"' : ''}>${IC[v]}${t}${v === 'gacha' && S.g.tk ? '<i aria-label="チケットあり"></i>' : ''}</button>`).join('')}</nav>`; }
 // 図かんでタッチした子の大きな絵と、見た目のきりかえ
 function card(v) {
   const s = STAGES.find(x => x.id === v), e = en(v), t = stageOf(e), l = shape(v), y = $('#md'); y?.remove();
@@ -254,7 +268,9 @@ function card(v) {
   <h3>見た目をえらぶ</h3><div class="lk">${[1, 2, 3].map(n => `<button class="st ${s.subj} ${n === l ? 'on' : ''}" data-a="look" data-v="${v}:${n}" ${n > t ? 'disabled' : `aria-pressed="${n === l}"`}><span class="pic">${pic(s.i, n, n > t ? 'class="sil"' : '')}</span><b>${n > t ? 'まだだよ' : ['', '赤ちゃん', '大きいすがた', '王さま'][n]}</b></button>`).join('')}</div><p><small>見た目をかえても、育てた分はへらないよ。</small></p></div></div>`);
   $('#md .ib').focus({ preventScroll: true });
 }
-function show(v) { $('#gs')?.remove(); $('#md')?.remove(); skin(v === 'home'); view = v; Q = null; bits = []; app.className = ''; app.innerHTML = V[v](); nav(); scrollTo(0, 0); }
+function show(v) {
+  const L = v === 'home' ? grant() : []; if (L.length) setTimeout(() => { if (view === 'home' && !Q) { say(`島に「${L.map(k => ITEMS[k].n).join('」「')}」ができたよ！`); burst(80); } }, 400); // とちゅうでやめた分や、前からの記録の分
+  $('#gs')?.remove(); $('#md')?.remove(); skin(v === 'home'); view = v; Q = null; bits = []; app.className = ''; app.innerHTML = V[v](); nav(); scrollTo(0, 0); }
 
 /* ---------- クエスト ---------- */
 function start(id) {
@@ -443,6 +459,7 @@ async function finish() {
   S.coins += got; S.g.tk += tk;
   const ks = Object.keys(S.days).sort(); while (ks.length > 60) delete S.days[ks.shift()];
   save();
+  const deco = grant(), aim = WAY.filter(w => !S.items.includes(w[0])).map(([k, t, need, f]) => ({ k, t, need, v: f() })).sort((a, b) => b.v / b.need - a.v / a.need)[0];
   const nowS = rv ? 0 : stageOf(en(Q.id)), up = nowS > oldS, i = rv ? (born()[0]?.i ?? 0) : s.i, face = rv ? (born()[0] ? shape(born()[0].id) : 0) : shape(Q.id, oldS);
   if (up && S.look[Q.id]) { delete S.look[Q.id]; save(); } // 育ったら、新しいすがたを見せる
   const left = nowS < 3 && !rv ? GROW[nowS] - en(Q.id) : 0;
@@ -450,6 +467,8 @@ async function finish() {
   ${rv ? '' : `<div style="width:min(420px,100%)"><div class="bar" style="height:22px"><i id="gb" style="width:${(old - (GROW[oldS - 1] || 0)) / ((GROW[oldS] || old || 1) - (GROW[oldS - 1] || 0)) * 100}%"></i></div></div>`}
   <div class="nums"><div><b>${Q.first} / ${Q.goal}</b>1回で正かい</div><div><b>${Q.best}</b>さいこう れんぞく</div><div><b>＋${got}</b>星のかけら</div></div>
   ${level() > lv ? `<p class="pop" style="font-size:24px">レベル${level()}になった！ ${title()}</p>` : ''}
+  ${deco.map(k => `<div class="panel deco"><svg viewBox="0 0 100 100" aria-hidden="true">${ITEMS[k].svg}</svg><p><b class="pop">${ITEMS[k].n}</b>が、島にできたよ！<br><small>${WAY.find(w => w[0] === k)[1]}：クリア！</small></p></div>`).join('')}
+  ${!deco.length && aim && Q.done ? `<div class="panel deco next"><svg viewBox="0 0 100 100" aria-hidden="true">${ITEMS[aim.k].svg}</svg><p><small>つぎのかざり「${ITEMS[aim.k].n}」</small><br>${aim.t}　<b>${aim.v} / ${aim.need}</b>${bar(aim.v, 0, aim.need)}</p></div>` : ''}
   <div class="panel"><h3>きょうのミッション</h3>${missions()}${d.st && !was ? `<p class="pop" style="margin-top:10px">スタンプをゲット！${box ? ' 宝箱から星のかけら＋100！' : ''}</p>` : ''}</div>
   ${tk ? `<p class="pop tk">ガチャチケットを${tk}まいゲット！</p>` : ''}
   <div class="row">${canPull() ? '<button class="big gold" data-a="go" data-v="gacha">ガチャをひく</button>' : ''}<button class="big" data-a="go" data-v="${Q.note ? 'kan' : 'home'}">${Q.note ? '漢字ノートへ' : '島にもどる'}</button>${Q.note ? '<button class="sub" data-a="again">もう1回</button>' : S.miss.length && rv ? '<button class="sub" data-a="play" data-v="rv">もっと直す</button>' : rv ? '' : `<button class="sub" data-a="play" data-v="${Q.id}">もう1回</button>`}</div>
@@ -577,7 +596,7 @@ const ACT = {
   omakase: () => { S.isl = []; sfx.tap(); save(); show('dex'); say('おまかせにもどしたよ'); },
   picked: () => { picking = false; sfx.ok(4); show('home'); burst(60); },
   meet: v => { sfx.ok(3); burst(20, .5, .5); card(v); },
-  buy: v => { const i = ITEMS[v]; if (S.items.includes(i.i)) return show('home'); if (S.coins < i.p) { sfx.no(); return say(`あと${i.p - S.coins}こ。クエストで集めよう！`); } S.coins -= i.p; S.items.push(i.i); save(); sfx.coin(); show('home'); burst(80); say(`${i.n}が、島にできたよ！`); },
+  deco: v => { sfx.tap(); if (S.items.includes(+v)) return show('home'); const [, t, need, f] = WAY.find(w => w[0] === +v); say(`「${t}」で、${ITEMS[v].n}がもらえるよ。いま ${Math.min(f(), need)} / ${need}`); },
   poke: () => poke?.(), gskip: () => { fast = true; poke?.(); },
   pull: v => {
     const n = +v, g = S.g, old = $('#gs'); if (old && !old.querySelector('[data-a=gend]')) return;
