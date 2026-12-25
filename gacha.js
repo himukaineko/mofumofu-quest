@@ -42,7 +42,9 @@ const swatch = k => { const s = SKY[k]; return `<defs><linearGradient id="gs-${k
 const P = (rank, kind, L) => L.split(' ').map(x => { const [id, name] = x.split(':'); return { id: kind + '-' + id, key: id, kind, name, rank }; });
 const PRIZES = [
   ...P(0, 'hat', 'ribbon:大きなリボン mugi:むぎわらぼうし happa:ふたばの葉っぱ bere:ベレーぼう hana:花かんむり knit:ニットぼう tamago:目玉やきぼうし party:パーティーぼうし'),
+  ...P(0, 'mofu', 'hiyoko:カラヒヨ hitsuji:モコネムリ onigiri:オニギリン purin:プルプリン tako:テレダコ sabo:サボテル kumo:モクモン hamu:ハムポッケ'),
   ...P(1, 'hat', 'kaizoku:かいぞくぼうし mahou:まほうのぼうし uchu:うちゅうヘルメット cook:シェフのぼうし santa:サンタぼうし tantei:名たんていぼうし phone:ヘッドホン tenshi:天使のわ'),
+  ...P(1, 'mofu', 'kani:チョキガニ kappa:カッパチ daruma:コロダルマ tanuki:ポンポコタ hari:ハリトゲル fugu:プクフグ ufo:ユーフォン miira:ミイラリン'),
   ...P(1, 'sky', 'yuyake:夕やけの空 sakura:さくらの空 yuki:雪の空 okashi:おかしの空'),
   ...P(2, 'sky', 'hoshi:流れ星の夜空 aurora:オーロラの空'),
   ...P(2, 'mofu', 'kitsune:コンタン pengin:ペンタロ panda:パンモチ obake:オバケモ kinoko:キノポン same:サメルン hachi:ハチミル yuki:ユキポヨ dino:ガオザウルス robo:ドリルニャー ninja:カゲマル cake:カジリケーキ takara:タカラバコン kurage:クラゲリーナ'),
@@ -50,6 +52,8 @@ const PRIZES = [
 ];
 // つれているときに話すことば
 const SAY = {
+  hiyoko: 'からが、おちつくんだピヨ。', hitsuji: 'ひつじが1ぴき、2ひき…… ぐう。', onigiri: 'おなかがすいたら、がんばれないよ！', purin: 'ぷるぷるが、とまらな〜い！', tako: 'そ、そんなに見ないでよ……。', sabo: 'だっこ…… そ〜っとなら、いい？', kumo: 'きょうの気分は、はれ！', hamu: 'もぐもぐ。まだ入るよ！',
+  kani: 'じゃんけん、チョキ！ また、あいこ？', kappa: 'きゅうり1本で、力もち！', daruma: '7回ころんでも、8回おきる！', tanuki: 'ポンポコ、ポン！ おどろうよ！', hari: 'べ、べつに心配してないし！', fugu: 'ぷくーっ！ おこってないもん！', ufo: 'チキュウノ シュクダイ、オモシロイ。', miira: 'あっ、また ほどけちゃった……。',
   kitsune: 'ばかされたい？ くくくっ。', pengin: 'おう、おれについてきな！', panda: 'あと5分だけ…… むにゃ。', obake: 'べろべろ、ばあ〜！', kinoko: '……がんばるの？ えらいね……。', same: 'まちがいも、かみくだくぜ！', hachi: 'けいれい！ おまもりします！', yuki: '前が、見えないモフ。',
   dino: 'ガオーッ！！ ……びっくりした？', robo: 'モンダイ ハッケン。ドリル、カイシ！', ninja: '……見つかったか。やるな。', cake: 'ぼくを食べる？ ぼくが食べるよ！', takara: 'お宝だと思った？ ざんねん！', kurage: 'くるくる、ふわり。いっしょにおどろ？',
   ryu: 'わが ほのおを、おまえの力に！', yuni: 'にじの上を、かけぬけよう！', tsuki: '月から、ずっと見ておりました。', hou: '何度でも、よみがえる！', ookami: '星よりはやく、走れるか？', koumori: 'ふふん、ほめてあげてもよくってよ。',
