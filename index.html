@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-title" content="星島クエスト">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#46bfe8">
-<meta name="description" content="小学3年生の算数と国語を、たまごをかえして育てるゲームで学ぶアプリ。漢字200字を見ないで書く練習もできます。">
+<meta name="description" content="小学3年生の算数、国語、英語を、たまごをかえして育てるゲームで学ぶアプリ。漢字200字を見ないで書く練習、アルファベットを書く練習もできます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="もふもふ星島クエスト">
 <meta property="og:title" content="もふもふ星島クエスト">
-<meta property="og:description" content="小学3年生の算数と国語を、たまごをかえして育てるゲームで学ぶアプリ。漢字200字を見ないで書く練習もできます。">
+<meta property="og:description" content="小学3年生の算数、国語、英語を、たまごをかえして育てるゲームで学ぶアプリ。漢字200字を見ないで書く練習、アルファベットを書く練習もできます。">
 <meta property="og:url" content="https://himukaineko.github.io/mofumofu-quest/">
 <meta property="og:image" content="https://himukaineko.github.io/mofumofu-quest/og.png?v=d8dac4fd">
 <meta property="og:image:width" content="1200">
@@ -75,6 +75,7 @@ nav svg{width:28px;height:28px}nav [aria-current=page]{background:var(--sun)}
 .st b{font-weight:800;line-height:1.3;display:block}.st small{font-size:13px;flex:1;display:block}
 .st.next{outline:5px solid var(--red)}
 .bar{height:14px;border-radius:9px;background:#d8edf3;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px;background:var(--leaf);transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
+.st.e .pic{background:linear-gradient(#c3b8ff 72%,#8ed264 72%)}
 .st .bar{width:100%}
 .st.on{outline:5px solid var(--red)}.st.on .pic{position:relative}.st.on .pic em{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:19px;line-height:34px;z-index:1}
 #md{position:fixed;inset:0;z-index:6;background:#16324a99;display:grid;place-items:center;padding:16px;overflow:auto}#md .panel{position:relative;width:min(520px,100%);text-align:center;display:grid;gap:10px;justify-items:center}#md .in{animation:pop .3s}
@@ -101,6 +102,11 @@ nav svg{width:28px;height:28px}nav [aria-current=page]{background:var(--sun)}
 #q.klee,.klee{font-family:"Klee One","UD Digi Kyokasho N-R","Yu Kyokasho",serif;font-weight:600}
 #q u{text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:6px}
 .pas{background:#eefaf4;border-radius:16px;padding:14px 16px;font:600 18px/1.9 "Klee One","Yu Kyokasho",serif;white-space:pre-line;margin-bottom:12px;max-height:260px;overflow:auto}
+#moji{font-size:26px;font-weight:800;text-align:center}#moji:empty{display:none}
+.sayb{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.sayb .big{display:flex;align-items:center;gap:8px}.sayb .big svg{width:32px}.sayb .sub{background:#e6f6fb}
+.epic svg{width:min(150px,38vw)}.cnt{display:grid;grid-template-columns:repeat(5,48px);gap:4px;justify-content:center;font-size:36px;line-height:48px;text-align:center}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.pico{display:grid;justify-items:center;align-content:center;gap:4px}.pico svg{width:84px;height:84px}.pico small{font-size:16px}
+.ow{display:flex;gap:8px}.ow .opt{flex:1;padding:8px}.ear{flex:0 0 58px;border-radius:18px;background:#fff1b0;box-shadow:0 5px 0 #dcb93a;display:grid;place-items:center;align-content:center}.ear svg{width:28px}.ear small{font-size:13px;font-weight:800;line-height:1.1}
 .fig{display:grid;place-items:center;margin:8px auto}.fig svg{max-width:100%}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.15;text-align:center;margin:0 4px}.fr span:first-child{border-bottom:3px solid;padding:0 5px}
 .colr{display:inline-grid;justify-items:end}.tbl{border-collapse:collapse;font-weight:800;font-size:19px}.tbl caption{font-size:16px;padding-bottom:4px}.tbl td,.tbl th{border:2px solid #9fd0df;padding:7px 12px;text-align:center;min-width:54px}.tbl th{background:#e6f6fb}
@@ -125,6 +131,8 @@ nav svg{width:28px;height:28px}nav [aria-current=page]{background:var(--sun)}
 .ka{fill:none;stroke:#e23b52;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .kb{gap:6px;flex-wrap:nowrap}.kb .sub{padding:8px;font-size:15px;white-space:nowrap;flex:0 1 auto;background:#e6f6fb}.kb .big{padding:10px 20px;font-size:18px;min-height:52px}
 #scene.low{height:96px}.low #me,.low #foe{width:78px;height:78px;bottom:8px}.low #combo{top:36px;font-size:23px}
+.hw{display:flex;gap:12px;justify-content:center;align-items:center}.hw .epic svg{width:64px;display:block}.hw .sayb{flex-wrap:nowrap}.hw .sayb button{min-height:48px;padding:8px 16px;font-size:17px;white-space:nowrap}.abc{height:92px;display:block;margin:0 auto}#ws{display:block;height:64px;max-width:100%;margin:2px auto 0}.pen .fig{margin:4px 0}.pen #kn{margin:2px 0;font-size:16px;min-height:1.5em}.pen #cv{width:min(520px,82vw,max(250px,calc(100vh - 500px)));width:min(520px,82vw,max(250px,calc(100dvh - 500px)));margin:4px auto 8px}
+.pen .kb{flex-wrap:nowrap;gap:6px}.pen .kb .big{padding:10px 16px;white-space:nowrap}
 .maru{fill:none;stroke:#e23b52;stroke-width:3.4;stroke-linecap:round;opacity:.85}
 .mine{margin:0;text-align:center;font-size:14px;font-weight:800}.mine svg{width:92px;border:3px solid var(--line);border-radius:12px}
 .kans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}.kans section{margin:0;padding:14px}.kt{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.kt .sub{background:#e6f6fb;font-size:15px;min-height:44px;padding:6px 14px}
@@ -187,6 +195,6 @@ nav i{position:absolute;top:4px;right:calc(50% - 24px);width:14px;height:14px;bo
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="app"></main><div id="nav"></div><div id="say" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
-<script src="questions.js?v=970f3d6cd7"></script><script src="mondai-m.js?v=970f3d6cd7"></script><script src="mondai-k.js?v=970f3d6cd7"></script><script src="strokes.js?v=970f3d6cd7"></script><script src="kaki.js?v=970f3d6cd7"></script><script src="mofu.js?v=970f3d6cd7"></script><script src="sodachi.js?v=970f3d6cd7"></script><script src="sodachi-m.js?v=970f3d6cd7"></script><script src="sodachi-k.js?v=970f3d6cd7"></script><script src="gacha.js?v=970f3d6cd7"></script><script src="game.js?v=970f3d6cd7"></script>
+<script src="questions.js?v=01e3a312bd"></script><script src="mondai-m.js?v=01e3a312bd"></script><script src="mondai-k.js?v=01e3a312bd"></script><script src="eigo.js?v=01e3a312bd"></script><script src="kaku-e.js?v=01e3a312bd"></script><script src="strokes.js?v=01e3a312bd"></script><script src="kaki.js?v=01e3a312bd"></script><script src="mofu.js?v=01e3a312bd"></script><script src="sodachi.js?v=01e3a312bd"></script><script src="sodachi-m.js?v=01e3a312bd"></script><script src="sodachi-k.js?v=01e3a312bd"></script><script src="sodachi-e.js?v=01e3a312bd"></script><script src="gacha.js?v=01e3a312bd"></script><script src="game.js?v=01e3a312bd"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body></html>

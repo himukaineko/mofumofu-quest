@@ -1,6 +1,6 @@
 /* オフライン用。ファイルが変わると VERSION が変わり、新しい版に入れかわる */
-const VERSION = 'mofuquest-970f3d6cd7';
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "questions.js?v=970f3d6cd7", "mondai-m.js?v=970f3d6cd7", "mondai-k.js?v=970f3d6cd7", "strokes.js?v=970f3d6cd7", "kaki.js?v=970f3d6cd7", "mofu.js?v=970f3d6cd7", "sodachi.js?v=970f3d6cd7", "sodachi-m.js?v=970f3d6cd7", "sodachi-k.js?v=970f3d6cd7", "gacha.js?v=970f3d6cd7", "game.js?v=970f3d6cd7"];
+const VERSION = 'mofuquest-01e3a312bd';
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "questions.js?v=01e3a312bd", "mondai-m.js?v=01e3a312bd", "mondai-k.js?v=01e3a312bd", "eigo.js?v=01e3a312bd", "kaku-e.js?v=01e3a312bd", "strokes.js?v=01e3a312bd", "kaki.js?v=01e3a312bd", "mofu.js?v=01e3a312bd", "sodachi.js?v=01e3a312bd", "sodachi-m.js?v=01e3a312bd", "sodachi-k.js?v=01e3a312bd", "sodachi-e.js?v=01e3a312bd", "gacha.js?v=01e3a312bd", "game.js?v=01e3a312bd"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });

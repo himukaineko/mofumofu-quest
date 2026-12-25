@@ -7,14 +7,15 @@ function even(P, n = 24) {
   const all = L[L.length - 1]; if (!all) return Array.from({ length: n }, () => P[0]);
   let j = 1; return Array.from({ length: n }, (_, k) => { const t = all * k / (n - 1); while (j < L.length - 1 && L[j] < t) j++; const u = (t - L[j - 1]) / (L[j] - L[j - 1] || 1); return [0, 1].map(d => P[j - 1][d] + (P[j][d] - P[j - 1][d]) * u); });
 }
-// SVGパス（M C S だけ）を点の列にする
+// SVGパス（M L C S だけ）を点の列にする
 function points(d) {
-  const T = d.match(/[MCScsm]|-?\d*\.?\d+/g); let i = 0, c = '', p = [0, 0], h = null; const out = [];
+  const T = d.match(/[MLCScslm]|-?\d*\.?\d+/g); let i = 0, c = '', p = [0, 0], h = null; const out = [];
   const two = rel => { const a = [+T[i++], +T[i++]]; return rel ? [a[0] + p[0], a[1] + p[1]] : a; };
   while (i < T.length) {
     if (/[a-z]/i.test(T[i])) c = T[i++];
     const rel = c === c.toLowerCase();
     if (/m/i.test(c)) { p = two(rel); out.push(p); h = null; continue; }
+    if (/l/i.test(c)) { p = two(rel); out.push(p); h = null; continue; }
     const a = /s/i.test(c) ? (h ? [2 * p[0] - h[0], 2 * p[1] - h[1]] : p) : two(rel), b = two(rel), e = two(rel), s = p;
     for (let k = 1; k <= 12; k++) { const t = k / 12, u = 1 - t; out.push([0, 1].map(z => u ** 3 * s[z] + 3 * u * u * t * a[z] + 3 * u * t * t * b[z] + t ** 3 * e[z])); }
     h = b; p = e;
